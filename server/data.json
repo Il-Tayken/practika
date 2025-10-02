@@ -1,0 +1,20 @@
+{
+  "vessels": [
+    {
+      "_id": 4,
+      "name": "fish jr",
+      "type": "траулер",
+      "capacity": 1,
+      "power": 10,
+      "registrationNumber": "SNR-001",
+      "status": "active",
+      "createdAt": "2025-10-02T22:35:23.155Z",
+      "updatedAt": "2025-10-02T22:35:23.155Z"
+    }
+  ],
+  "voyages": [],
+  "catches": [],
+  "nextVesselId": 5,
+  "nextVoyageId": 7,
+  "nextCatchId": 5
+}
