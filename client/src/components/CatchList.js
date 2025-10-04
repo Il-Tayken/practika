@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { catchAPI } from '../services/api';
+import VoyageStats from './VoyageStats';
 import './CatchList.css';
 
 const CatchList = ({ voyage, onAddCatch, onEditCatch, onDeleteCatch }) => {
   const [catches, setCatches] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('list'); // 'list' или 'stats'
 
   useEffect(() => {
     if (voyage && voyage._id) {
@@ -67,80 +69,103 @@ const CatchList = ({ voyage, onAddCatch, onEditCatch, onDeleteCatch }) => {
     <div className="catch-list">
       <div className="catch-header">
         <h2>Улов рейса {getVesselName()}</h2>
-        <button className="btn-primary" onClick={onAddCatch}>
-          Добавить улов
-        </button>
+        <div className="catch-actions">
+          <button className="btn-primary" onClick={onAddCatch}>
+            Добавить улов
+          </button>
+          {/* Кнопка переключения между списком и статистикой */}
+          <div className="view-tabs">
+            <button 
+              className={`tab-button ${activeTab === 'list' ? 'active' : ''}`}
+              onClick={() => setActiveTab('list')}
+            >
+              📋 Список уловов
+            </button>
+            <button 
+              className={`tab-button ${activeTab === 'stats' ? 'active' : ''}`}
+              onClick={() => setActiveTab('stats')}
+            >
+              📊 Статистика рейса
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div className="catch-stats">
-        <div className="stat-card">
-          <h3>Общий вес</h3>
-          <p className="stat-value">{totalWeight.toLocaleString('ru-RU')} кг</p>
-        </div>
-        <div className="stat-card">
-          <h3>Общая стоимость</h3>
-          <p className="stat-value">{formatCurrency(totalValue)}</p>
-        </div>
-        <div className="stat-card">
-          <h3>Количество записей</h3>
-          <p className="stat-value">{catches.length}</p>
-        </div>
-      </div>
-
-      {catches.length === 0 ? (
-        <p className="no-data">Нет данных об уловах для этого рейса</p>
+      {activeTab === 'stats' ? (
+        <VoyageStats voyage={voyage} catches={catches} />
       ) : (
-        <div className="catches-table">
-          <table>
-            <thead>
-              <tr>
-                <th>Тип</th>
-                <th>Вес (кг)</th>
-                <th>Цена за кг</th>
-                <th>Стоимость</th>
-                <th>Качество</th>
-                <th>Дата</th>
-                <th>Действия</th>
-              </tr>
-            </thead>
-            <tbody>
-              {catches.map(catchItem => (
-                <tr key={catchItem._id}>
-                  <td>
-                    <strong>{getFishTypeLabel(catchItem.fishType)}</strong>
-                  </td>
-                  <td>{(catchItem.weight || 0).toLocaleString('ru-RU')}</td>
-                  <td>{formatCurrency(catchItem.pricePerKg || 0)}</td>
-                  <td className="total-value">
-                    {formatCurrency((catchItem.weight || 0) * (catchItem.pricePerKg || 0))}
-                  </td>
-                  <td>
-                    <span className={`quality-badge quality-${catchItem.quality || 'standard'}`}>
-                      {getQualityLabel(catchItem.quality)}
-                    </span>
-                  </td>
-                  <td>{formatDate(catchItem.catchDate)}</td>
-                  <td>
-                    <div className="action-buttons">
-                      <button 
-                        className="btn-edit"
-                        onClick={() => onEditCatch(catchItem)}
-                      >
-                        Ред.
-                      </button>
-                      <button 
-                        className="btn-delete"
-                        onClick={() => onDeleteCatch(catchItem._id)}
-                      >
-                        Уд.
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+          <div className="catch-stats">
+            <div className="stat-card">
+              <h3>Общий вес</h3>
+              <p className="stat-value">{totalWeight.toLocaleString('ru-RU')} кг</p>
+            </div>
+            <div className="stat-card">
+              <h3>Общая стоимость</h3>
+              <p className="stat-value">{formatCurrency(totalValue)}</p>
+            </div>
+            <div className="stat-card">
+              <h3>Количество записей</h3>
+              <p className="stat-value">{catches.length}</p>
+            </div>
+          </div>
+
+          {catches.length === 0 ? (
+            <p className="no-data">Нет данных об уловах для этого рейса</p>
+          ) : (
+            <div className="catches-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Тип</th>
+                    <th>Вес (кг)</th>
+                    <th>Цена за кг</th>
+                    <th>Стоимость</th>
+                    <th>Качество</th>
+                    <th>Дата</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {catches.map(catchItem => (
+                    <tr key={catchItem._id}>
+                      <td>
+                        <strong>{getFishTypeLabel(catchItem.fishType)}</strong>
+                      </td>
+                      <td>{(catchItem.weight || 0).toLocaleString('ru-RU')}</td>
+                      <td>{formatCurrency(catchItem.pricePerKg || 0)}</td>
+                      <td className="total-value">
+                        {formatCurrency((catchItem.weight || 0) * (catchItem.pricePerKg || 0))}
+                      </td>
+                      <td>
+                        <span className={`quality-badge quality-${catchItem.quality || 'standard'}`}>
+                          {getQualityLabel(catchItem.quality)}
+                        </span>
+                      </td>
+                      <td>{formatDate(catchItem.catchDate)}</td>
+                      <td>
+                        <div className="action-buttons">
+                          <button 
+                            className="btn-edit"
+                            onClick={() => onEditCatch(catchItem)}
+                          >
+                            Ред.
+                          </button>
+                          <button 
+                            className="btn-delete"
+                            onClick={() => onDeleteCatch(catchItem._id)}
+                          >
+                            Уд.
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

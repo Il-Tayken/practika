@@ -1,20 +1,117 @@
 {
   "vessels": [
     {
-      "_id": 4,
-      "name": "fish jr",
-      "type": "траулер",
-      "capacity": 1,
-      "power": 10,
-      "registrationNumber": "SNR-001",
+      "_id": 5,
+      "name": "Траулер-1",
+      "type": "сейнер",
+      "capacity": 34,
+      "power": 890,
+      "registrationNumber": "TRL-001",
       "status": "active",
-      "createdAt": "2025-10-02T22:35:23.155Z",
-      "updatedAt": "2025-10-02T22:35:23.155Z"
+      "createdAt": "2025-10-02T23:31:48.824Z",
+      "updatedAt": "2025-10-02T23:31:48.824Z"
+    },
+    {
+      "_id": 6,
+      "name": "Траулер-2",
+      "type": "сейнер",
+      "capacity": 1,
+      "power": 1,
+      "registrationNumber": "TRL-001",
+      "status": "active",
+      "createdAt": "2025-10-03T00:35:40.843Z",
+      "updatedAt": "2025-10-03T00:35:48.604Z"
     }
   ],
-  "voyages": [],
-  "catches": [],
-  "nextVesselId": 5,
-  "nextVoyageId": 7,
-  "nextCatchId": 5
+  "voyages": [
+    {
+      "_id": 9,
+      "vessel": 5,
+      "captainName": "Петров П.П.",
+      "startDate": "2025-10-03T00:00:00.000Z",
+      "fishingZone": "Баренцево море",
+      "plannedDuration": 7,
+      "status": "completed",
+      "createdAt": "2025-10-03T12:56:15.154Z",
+      "updatedAt": "2025-10-03T12:56:42.274Z",
+      "endDate": "2025-10-03T12:56:42.274Z"
+    },
+    {
+      "_id": 10,
+      "vessel": 6,
+      "captainName": "Иванов И.И.",
+      "startDate": "2025-10-03T00:00:00.000Z",
+      "fishingZone": "Балтийское море",
+      "plannedDuration": 7,
+      "status": "completed",
+      "createdAt": "2025-10-03T12:56:34.440Z",
+      "updatedAt": "2025-10-03T12:56:39.980Z",
+      "endDate": "2025-10-03T12:56:39.980Z"
+    }
+  ],
+  "catches": [
+    {
+      "_id": 10,
+      "voyage": 10,
+      "vessel": 6,
+      "fishType": "crab",
+      "weight": 12,
+      "quality": "standard",
+      "pricePerKg": 1200,
+      "catchDate": "2025-10-03T12:57:00.450Z",
+      "createdAt": "2025-10-03T12:57:00.450Z",
+      "updatedAt": "2025-10-03T12:57:00.450Z"
+    },
+    {
+      "_id": 11,
+      "voyage": 10,
+      "vessel": 6,
+      "fishType": "herring",
+      "weight": 15,
+      "quality": "premium",
+      "pricePerKg": 180,
+      "catchDate": "2025-10-03T12:57:14.158Z",
+      "createdAt": "2025-10-03T12:57:14.158Z",
+      "updatedAt": "2025-10-03T12:57:14.158Z"
+    },
+    {
+      "_id": 12,
+      "voyage": 9,
+      "vessel": 5,
+      "fishType": "shrimp",
+      "weight": 5,
+      "quality": "premium",
+      "pricePerKg": 950,
+      "catchDate": "2025-10-03T12:57:43.477Z",
+      "createdAt": "2025-10-03T12:57:43.477Z",
+      "updatedAt": "2025-10-03T12:57:43.477Z"
+    },
+    {
+      "_id": 13,
+      "voyage": 9,
+      "vessel": 5,
+      "fishType": "mackerel",
+      "weight": 24,
+      "quality": "standard",
+      "pricePerKg": 280,
+      "catchDate": "2025-10-03T12:57:55.920Z",
+      "createdAt": "2025-10-03T12:57:55.920Z",
+      "updatedAt": "2025-10-03T12:57:55.920Z"
+    },
+    {
+      "_id": 14,
+      "voyage": 9,
+      "vessel": 5,
+      "fishType": "cod",
+      "weight": 1,
+      "quality": "premium",
+      "pricePerKg": 320,
+      "catchDate": "2025-10-03T13:04:03.982Z",
+      "createdAt": "2025-10-03T13:04:03.982Z",
+      "updatedAt": "2025-10-03T13:04:03.982Z"
+    }
+  ],
+  "nextVesselId": 7,
+  "nextVoyageId": 11,
+  "nextCatchId": 15
 }
